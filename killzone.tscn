@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://2pwcufj7g604"]
+
+[ext_resource type="Script" uid="uid://dt7i6hp77o40b" path="res://scripts/killzone.gd" id="1_3brf5"]
+[ext_resource type="AudioStream" uid="uid://bqvxumvg060nq" path="res://assets/sounds/hurt.wav" id="2_n3uws"]
+
+[node name="Killzone" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_3brf5")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_n3uws")
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
